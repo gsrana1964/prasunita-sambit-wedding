@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>प्रसूनिता (पूर्वा) संग संबित — संगीतमय निमंत्रण</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -22,7 +22,7 @@
       overflow-x: hidden;
     }
 
-    /* फूलों की वर्षा (क्लिक में कोई रुकावट नहीं डालेगी) */
+    /* फूलों की वर्षा */
     .petals-container {
       position: fixed;
       inset: 0;
@@ -48,74 +48,6 @@
       100% { transform: translateY(108vh) translateX(-25px) rotate(540deg); opacity: 0; }
     }
 
-    /* लिफ़ाफ़ा स्क्रीन */
-    .envelope-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #6e1f0d 0%, #2d0b04 85%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 100;
-      padding: 20px;
-      text-align: center;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .envelope-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      display: none;
-    }
-
-    .env-card {
-      width: 100%;
-      max-width: 410px;
-      border: 3px solid #d4af37;
-      border-radius: 26px;
-      padding: 32px 22px;
-      background: linear-gradient(165deg, rgba(122, 28, 10, 0.96), rgba(56, 12, 4, 0.98));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.25);
-      position: relative;
-      z-index: 110;
-    }
-
-    .env-shree { font-family: 'Tiro Devanagari Hindi', serif; font-size: 18px; color: #ffd97d; margin-bottom: 10px; }
-    .env-title { font-family: 'Rozha One', serif; font-size: 32px; color: #fff3d1; margin-bottom: 8px; }
-    .env-couple { font-family: 'Tiro Devanagari Hindi', serif; font-size: 22px; font-weight: 700; color: #fbbf24; margin-bottom: 6px; }
-    .env-date { font-size: 15px; color: #f5deb3; margin-bottom: 26px; }
-
-    .seal-btn {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      border: 4px solid #fff3b0;
-      background: radial-gradient(circle at 30% 30%, #fbbf24, #b45309);
-      color: #3b0d04;
-      font-family: 'Rozha One', serif;
-      font-size: 20px;
-      line-height: 1.25;
-      cursor: pointer;
-      position: relative;
-      z-index: 120;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
-      animation: pulseSeal 1.5s infinite ease-in-out;
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
-    .env-hint { margin-top: 18px; font-size: 14px; color: #fde68a; }
-
     /* मुख्य स्लाइड शो व्यूअर */
     .viewer-wrap {
       width: 100%;
@@ -132,7 +64,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(65, 18, 8, 0.9);
+      background: rgba(65, 18, 8, 0.92);
       border: 1.5px solid #c9942a;
       border-radius: 999px;
       padding: 6px 14px;
@@ -147,7 +79,7 @@
       color: #fff6dc;
       border: 1px solid #e0b354;
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -238,26 +170,12 @@
 
   <div class="petals-container" id="petalsContainer"></div>
 
-  <div class="envelope-screen" id="envelopeScreen" onclick="openInvitation()">
-    <div class="env-card">
-      <div class="env-shree">॥ श्री गणेशाय नमः ॥</div>
-      <div class="env-title">शुभ विवाह निमंत्रण</div>
-      <div class="env-couple">प्रसूनिता (पूर्वा) संग संबित</div>
-      <div class="env-date">शनिवार, २३ जनवरी २०२७ • रामनगर (उत्तराखण्ड)</div>
-      <button class="seal-btn" id="openCardBtn" type="button" onclick="openInvitation()">
-        <span>निमंत्रण</span>
-        <span>खोलें 🪷</span>
-      </button>
-      <div class="env-hint">संगीतमय निमंत्रण देखने के लिए मुहर पर स्पर्श करें</div>
-    </div>
-  </div>
-
   <div class="viewer-wrap">
     <div class="top-bar">
       <span id="pageIndicator">पन्ना १ / १०</span>
       <div class="top-actions">
         <button class="ctrl-btn" id="playPauseBtn" type="button">⏸ रुकें</button>
-        <button class="ctrl-btn" id="muteBtn" type="button">🔊 संगीत</button>
+        <button class="ctrl-btn" id="muteBtn" type="button">🔊 संगीत चालू करें</button>
       </div>
     </div>
 
@@ -294,7 +212,6 @@
     const playPauseBtn = document.getElementById('playPauseBtn');
     const muteBtn = document.getElementById('muteBtn');
     const bgMusic = document.getElementById('bgMusic');
-    const envelopeScreen = document.getElementById('envelopeScreen');
 
     pages.forEach(src => {
       const img = new Image();
@@ -343,14 +260,25 @@
       if (isPlaying) startAutoPlay();
     }
 
-    function openInvitation() {
-      envelopeScreen.classList.add('hidden');
+    // पेज खुलते ही स्लाइडशो और संगीत शुरू करने का प्रयास करें
+    function tryStartAudio() {
       bgMusic.volume = 0.85;
-      bgMusic.play().catch(() => {});
-      isPlaying = true;
-      playPauseBtn.textContent = '⏸ रुकें';
-      startAutoPlay();
+      bgMusic.play().then(() => {
+        muteBtn.textContent = '🔊 संगीत';
+      }).catch(() => {
+        muteBtn.textContent = '🔇 संगीत चलाएं';
+      });
     }
+
+    window.addEventListener('load', () => {
+      startAutoPlay();
+      tryStartAudio();
+    });
+
+    // स्क्रीन पर कहीं भी पहला टच होते ही संगीत चल पड़े
+    document.body.addEventListener('click', () => {
+      if (bgMusic.paused) tryStartAudio();
+    }, { once: true });
 
     document.getElementById('prevBtn').addEventListener('click', () => {
       showSlide(currentIndex - 1);
@@ -369,10 +297,10 @@
       else stopAutoPlay();
     });
 
-    muteBtn.addEventListener('click', () => {
+    muteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (bgMusic.paused) {
-        bgMusic.play();
-        muteBtn.textContent = '🔊 संगीत';
+        tryStartAudio();
       } else {
         bgMusic.muted = !bgMusic.muted;
         muteBtn.textContent = bgMusic.muted ? '🔇 बंद' : '🔊 संगीत';
