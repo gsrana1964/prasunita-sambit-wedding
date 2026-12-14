@@ -3,241 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>प्रसूनिता (पूर्वा) संग संबित • शुभ विवाह लाइव विवरण</title>
-  <meta property="og:title" content="प्रसूनिता (पूर्वा) संग संबित • शुभ विवाह (२३ जनवरी २०२७)" />
-  <meta property="og:description" content="लाइव उलटी गिनती, द वाइल्ड क्रस्ट रिसॉर्ट (रामनगर) का Google Map व कैलेंडर रिमाइंडर" />
-  <meta property="og:image" content="https://gsrana1964.github.io/prasunita-sambit-wedding/page1_prasunita_sambit.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <title>प्रसूनिता (पूर्वा) संग संबित — संगीतमय निमंत्रण</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: #23120b;
+      background-image: radial-gradient(circle at top, #5c1d0c 0%, #2b0d06 60%, #170603 100%);
       min-height: 100vh;
-      background: radial-gradient(circle at top, #fffaf0 0%, #f6e2b8 55%, #e8cb92 100%);
-      font-family: 'Noto Serif Devanagari', 'Poppins', sans-serif;
-      color: #4a1808;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 18px;
+      padding: 12px;
+      color: #fdf5e6;
+      overflow-x: hidden;
     }
-    .card {
+
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .petal {
+      position: absolute;
+      top: -50px;
+      border-radius: 75% 15% 75% 15%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      animation: fallSway linear infinite;
+    }
+
+    @keyframes fallSway {
+      0% { transform: translateY(-50px) translateX(0px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.95; }
+      50% { transform: translateY(50vh) translateX(32px) rotate(260deg); opacity: 0.95; }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(108vh) translateX(-25px) rotate(540deg); opacity: 0; }
+    }
+
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #6e1f0d 0%, #2d0b04 85%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .env-card {
+      width: 100%;
+      max-width: 410px;
+      border: 3px solid #d4af37;
+      border-radius: 26px;
+      padding: 32px 22px;
+      background: linear-gradient(165deg, rgba(122, 28, 10, 0.96), rgba(56, 12, 4, 0.98));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    .env-shree { font-family: 'Tiro Devanagari Hindi', serif; font-size: 18px; color: #ffd97d; margin-bottom: 10px; }
+    .env-title { font-family: 'Rozha One', serif; font-size: 32px; color: #fff3d1; margin-bottom: 8px; }
+    .env-couple { font-family: 'Tiro Devanagari Hindi', serif; font-size: 22px; font-weight: 700; color: #fbbf24; margin-bottom: 6px; }
+    .env-date { font-size: 15px; color: #f5deb3; margin-bottom: 26px; }
+
+    .seal-btn {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #fff3b0;
+      background: radial-gradient(circle at 30% 30%, #fbbf24, #b45309);
+      color: #3b0d04;
+      font-family: 'Rozha One', serif;
+      font-size: 20px;
+      line-height: 1.25;
+      cursor: pointer;
+      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
+      animation: pulseSeal 1.5s infinite ease-in-out;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .env-hint { margin-top: 18px; font-size: 14px; color: #fde68a; }
+
+    .viewer-wrap {
       width: 100%;
       max-width: 440px;
-      border: 4px solid #9c2b14;
-      border-radius: 26px;
-      padding: 10px;
-      background: rgba(255, 251, 242, 0.72);
-      box-shadow: 0 18px 42px rgba(92, 29, 12, 0.22);
-    }
-    .inner {
-      border: 2px dashed #b8860b;
-      border-radius: 18px;
-      padding: 26px 18px;
-      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-    }
-    .shree {
-      font-size: 16px;
-      font-weight: 700;
-      color: #9c2b14;
-    }
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #7a1c0a;
-      margin-top: 4px;
-    }
-    .couple {
-      font-size: 19px;
-      font-weight: 700;
-      color: #5c1d0c;
-      margin-top: 4px;
-    }
-    .date-badge {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #8b1e0b, #b83214);
-      color: #fff8e7;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .clock-box {
-      background: linear-gradient(180deg, #fff8e6 0%, #f4ddb0 100%);
-      border: 2px solid #c9942a;
-      border-radius: 18px;
-      padding: 16px 12px;
-    }
-    .clock-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #8b1e0b;
-      margin-bottom: 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .unit {
-      background: #7a1c0a;
-      color: #fff6dc;
-      border: 1.5px solid #e0b354;
-      border-radius: 12px;
-      padding: 10px 4px;
-    }
-    .num {
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffd97d;
-      line-height: 1.1;
-    }
-    .lbl {
-      font-size: 12px;
-      margin-top: 4px;
-      font-weight: 600;
-    }
-    .venue {
-      background: rgba(255, 250, 238, 0.9);
-      border: 1.5px solid #d4a64a;
-      border-radius: 16px;
-      padding: 16px 14px;
-    }
-    .venue-head {
-      font-size: 15px;
-      font-weight: 700;
-      color: #9c2b14;
-      margin-bottom: 6px;
-    }
-    .venue-text {
-      font-size: 17px;
-      font-weight: 800;
-      color: #3d1407;
-      line-height: 1.45;
-    }
-    .btn-group {
-      display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 10px;
-      margin-top: 14px;
+      z-index: 10;
     }
-    .btn {
-      display: block;
+
+    .top-bar {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .btn-map {
-      background: linear-gradient(135deg, #8b1e0b, #b52b10);
-      color: #fff8e7;
-      box-shadow: 0 6px 16px rgba(139, 30, 11, 0.25);
-    }
-    .btn-cal {
-      background: #fff3d6;
-      color: #5c1d0c;
-      border: 2px solid #b8860b;
-    }
-    .full-link {
-      display: block;
-      width: 100%;
-      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(65, 18, 8, 0.9);
+      border: 1.5px solid #c9942a;
       border-radius: 999px;
-      font-size: 16px;
-      font-weight: 800;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+
+    .top-actions { display: flex; gap: 8px; }
+
+    .ctrl-btn {
+      background: #8b1e0b;
+      color: #fff6dc;
+      border: 1px solid #e0b354;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #f9eed6;
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #ffd97d;
+      background: rgba(92, 29, 12, 0.78);
+      color: #fff8e7;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 15;
+    }
+
+    .nav-prev { left: 8px; }
+    .nav-next { right: 8px; }
+
+    .dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 232, 163, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active { width: 22px; border-radius: 999px; background: #fbbf24; }
+
+    .bottom-live-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #3b0d04;
+      border: 2px solid #fff3b0;
+      font-size: 14.5px;
+      font-weight: 700;
       text-decoration: none;
-      border: 2.5px solid #7a1c0a;
-      background-color: #fbbf24;
-      color: #4a1204;
-      transition: all 0.35s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="inner">
-      <div>
-        <div class="shree">॥ श्री गणेशाय नमः ॥</div>
-        <h1>॥ शुभ विवाह में शेष समय ॥</h1>
-        <div class="couple">प्रसूनिता (पूर्वा) संग संबित</div>
-        <div class="date-badge">शनिवार, २३ जनवरी २०२७ • सायं ७:०० बजे से</div>
-      </div>
 
-      <div class="clock-box">
-        <div class="clock-title">लाइव उलटी गिनती (Live Countdown)</div>
-        <div class="grid">
-          <div class="unit"><div class="num" id="days">--</div><div class="lbl">दिन</div></div>
-          <div class="unit"><div class="num" id="hours">--</div><div class="lbl">घंटे</div></div>
-          <div class="unit"><div class="num" id="mins">--</div><div class="lbl">मिनट</div></div>
-          <div class="unit"><div class="num" id="secs">--</div><div class="lbl">सेकंड</div></div>
-        </div>
-      </div>
+  <div class="petals-container" id="petalsContainer"></div>
 
-      <div class="venue">
-        <div class="venue-head">॥ कार्यक्रम स्थल ॥</div>
-        <div class="venue-text">द वाइल्ड क्रस्ट रिसॉर्ट, ढिकुली,<br />रामनगर (उत्तराखण्ड)</div>
-
-        <div class="btn-group">
-          <a class="btn btn-map" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/search/?api=1&query=The+Wild+Crest+Resort+Dhikuli+Ramnagar+Uttarakhand">
-            📍 नक्शे में देखें (Google Maps)
-          </a>
-
-          <a class="btn btn-cal" target="_blank" rel="noopener"
-             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%82%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A4%BE+%E0%A4%B8%E0%A4%82%E0%A4%97+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%BF%E0%A4%A4+-+%E0%A4%B6%E0%A5%81%E0%A4%AD+%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9&dates=20270123T133000Z/20270124T053000Z&location=The+Wild+Crest+Resort,+Dhikuli,+Ramnagar,+Uttarakhand&details=%E0%A4%B8%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0+%E0%A4%B8%E0%A4%BE%E0%A4%A6%E0%A4%B0+%E0%A4%86%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4">
-            📅 कैलेंडर में जोड़ें (Save the Date)
-          </a>
-        </div>
-      </div>
-
-      <a class="full-link" id="inviteBlinkBtn" href="./prasunita_sambit_whatsapp.mp4">✨ पूरा संगीतमय निमंत्रण वीडियो देखें →</a>
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="env-card">
+      <div class="env-shree">॥ श्री गणेशाय नमः ॥</div>
+      <div class="env-title">शुभ विवाह निमंत्रण</div>
+      <div class="env-couple">प्रसूनिता (पूर्वा) संग संबित</div>
+      <div class="env-date">शनिवार, २३ जनवरी २०२७ • रामनगर (उत्तराखण्ड)</div>
+      <button class="seal-btn" id="openCardBtn" type="button">
+        <span>निमंत्रण</span>
+        <span>खोलें 🪷</span>
+      </button>
+      <div class="env-hint">संगीतमय निमंत्रण देखने के लिए मुहर पर स्पर्श करें</div>
     </div>
   </div>
 
+  <div class="viewer-wrap">
+    <div class="top-bar">
+      <span id="pageIndicator">पन्ना १ / १०</span>
+      <div class="top-actions">
+        <button class="ctrl-btn" id="playPauseBtn" type="button">⏸ रुकें</button>
+        <button class="ctrl-btn" id="muteBtn" type="button">🔊 संगीत</button>
+      </div>
+    </div>
+
+    <div class="slide-stage" id="slideStage">
+      <img id="slideImage" class="slide-img" src="page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
+      <button class="nav-arrow nav-prev" id="prevBtn" type="button" aria-label="पिछला पन्ना">❮</button>
+      <button class="nav-arrow nav-next" id="nextBtn" type="button" aria-label="अगला पन्ना">❯</button>
+    </div>
+
+    <div class="dots" id="dotsContainer"></div>
+
+    <a class="bottom-live-link" href="./index.html">
+      ← वापस उलटी गिनती, नक्शा व कैलेंडर पेज पर जाएं
+    </a>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="sua%20re%20sua.mp3" type="audio/mpeg" />
+  </audio>
+
   <script>
-    const toHindi = (n) => String(n).padStart(2, '0').replace(/\d/g, d => '०१२३४५६७८९'[d]);
-    const target = new Date('2027-01-23T19:00:00+05:30').getTime();
+    const totalPages = 10;
+    const rawPages = Array.from({ length: totalPages }, (_, i) => `page${i + 1}_prasunita_sambit.png`);
+    const croppedPages = [...rawPages];
+    const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+    const toHindi = (num) => String(num).replace(/\d/g, d => hindiDigits[d]);
 
-    function updateClock() {
-      const diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+    let currentIndex = 0;
+    let isPlaying = true;
+    let slideTimer = null;
 
-      document.getElementById('days').textContent = toHindi(d);
-      document.getElementById('hours').textContent = toHindi(h);
-      document.getElementById('mins').textContent = toHindi(m);
-      document.getElementById('secs').textContent = toHindi(s);
+    const slideImage = document.getElementById('slideImage');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const openCardBtn = document.getElementById('openCardBtn');
+
+    function autoCropDarkBorders(imgEl) {
+      const w = imgEl.naturalWidth;
+      const h = imgEl.naturalHeight;
+      if (!w || !h) return imgEl.src;
+
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(imgEl, 0, 0);
+
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+
+      for (let y = 0; y < h; y += 2) {
+        for (let x = 0; x < w; x += 2) {
+          const i = (y * w + x) * 4;
+          if (data[i] > 45 || data[i + 1] > 45 || data[i + 2] > 45) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (maxX <= minX || maxY <= minY) return imgEl.src;
+
+      const cw = maxX - minX + 1;
+      const ch = maxY - minY + 1;
+      const out = document.createElement('canvas');
+      out.width = cw;
+      out.height = ch;
+      out.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
+      return out.toDataURL('image/jpeg', 0.94);
     }
 
-    updateClock();
-    setInterval(updateClock, 1000);
+    rawPages.forEach((src, idx) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          croppedPages[idx] = autoCropDarkBorders(img);
+          if (idx === currentIndex) {
+            slideImage.src = croppedPages[idx];
+          }
+        } catch (e) {}
+      };
+      img.src = src;
+    });
 
-    // हर 0.7 सेकंड में बटन का रंग बदलकर ब्लिंक कराएं
-    const blinkBtn = document.getElementById('inviteBlinkBtn');
-    let isGold = true;
-    setInterval(() => {
-      if (isGold) {
-        blinkBtn.style.backgroundColor = '#8b1e0b';
-        blinkBtn.style.color = '#fff3b0';
-        blinkBtn.style.transform = 'scale(1.03)';
-        blinkBtn.style.boxShadow = '0 0 20px rgba(245, 158, 11, 0.95)';
-      } else {
-        blinkBtn.style.backgroundColor = '#fbbf24';
-        blinkBtn.style.color = '#4a1204';
-        blinkBtn.style.transform = 'scale(1)';
-        blinkBtn.style.boxShadow = '0 4px 12px rgba(180, 83, 9, 0.4)';
-      }
-      isGold = !isGold;
-    }, 700);
-  </script>
-</body>
-</html>
+    rawPages.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.addEventListener('click', () => {
+        showSlide(idx);
+        restartAutoPlay();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(index) {
+      currentIndex = (index + totalPages) % totalPages;
+      slideImage.style.opacity = '0.25';
+      setTimeout(() => {
+        slideImage.src = croppedPages[currentIndex];
+        slideImage.style.opacity = '1';
+      }, 150);
+
+      pageIndicator.textContent = `पन्ना ${toHindi(currentIndex + 1)} / ${toHindi(totalPages)}`;
+      document.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      slideTimer = setInterval(() => {
+        if (isPlaying) showSlide(currentIndex + 1);
+      }, 7500);
+    }
+
+    function stopAutoPlay() {
+      if (slideTimer) clearInterval(slideTimer);
+    }
+
+    function restartAutoPlay() {
+      if (isPlaying) startAutoPlay();
+    }
+
+    openCardBtn.addEventListener('click', () => {
+      envelopeScreen.classList.add('hidden');
+      bgMusic.volume = 0.85;
+      bgMusic.play().catch(() => {});
+      isPlaying = true;
+      playPauseBtn.textContent = '⏸ रुकें';
+      startAutoPlay();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      showSlide(currentIndex - 1);
+      restartAutoPlay();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      showSlide(
