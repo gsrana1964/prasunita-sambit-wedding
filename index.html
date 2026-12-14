@@ -26,28 +26,42 @@
       overflow-x: hidden;
     }
 
-    /* गेंदे के फूलों की पंखुड़ियाँ */
+    /* हर पन्ने के ऊपर साफ़ दिखने वाली फूलों की वर्षा */
     .petals-container {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 30;
+      z-index: 9999;
     }
 
     .petal {
       position: absolute;
-      top: -40px;
-      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
-      opacity: 0.85;
-      animation: fall linear infinite;
+      top: -50px;
+      border-radius: 75% 15% 75% 15%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      animation: fallSway linear infinite;
     }
 
-    @keyframes fall {
-      0% { transform: translateY(-40px) rotate(0deg) translateX(0px); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.85; }
-      100% { transform: translateY(105vh) rotate(540deg) translateX(35px); opacity: 0; }
+    @keyframes fallSway {
+      0% {
+        transform: translateY(-50px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(50vh) translateX(32px) rotate(260deg);
+        opacity: 0.95;
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(108vh) translateX(-25px) rotate(540deg);
+        opacity: 0;
+      }
     }
 
     /* लिफ़ाफ़ा कवर */
@@ -416,18 +430,24 @@
       }
     }, { passive: true });
 
+    // 65 बड़ी और साफ़ गेंदे व गुलाब की पंखुड़ियाँ
     const petalsContainer = document.getElementById('petalsContainer');
-    const petalColors = ['#fbbf24', '#f59e0b', '#ea580c', '#fde047'];
-    for (let i = 0; i < 28; i++) {
+    const petalGradients = [
+      'linear-gradient(135deg, #fde047, #f59e0b)',
+      'linear-gradient(135deg, #fb923c, #ea580c)',
+      'linear-gradient(135deg, #facc15, #d97706)',
+      'linear-gradient(135deg, #f43f5e, #be123c)'
+    ];
+    for (let i = 0; i < 65; i++) {
       const p = document.createElement('div');
       p.className = 'petal';
-      const size = 10 + Math.random() * 10;
+      const size = 18 + Math.random() * 10;
       p.style.width = `${size}px`;
-      p.style.height = `${size * 0.7}px`;
+      p.style.height = `${size * 0.65}px`;
       p.style.left = `${Math.random() * 100}%`;
-      p.style.backgroundColor = petalColors[i % petalColors.length];
-      p.style.animationDuration = `${6 + Math.random() * 6}s`;
-      p.style.animationDelay = `${Math.random() * 6}s`;
+      p.style.background = petalGradients[i % petalGradients.length];
+      p.style.animationDuration = `${4.5 + Math.random() * 4.5}s`;
+      p.style.animationDelay = `${Math.random() * 4}s`;
       petalsContainer.appendChild(p);
     }
   </script>
