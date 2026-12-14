@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>प्रसूनिता (पूर्वा) संग संबित • शुभ विवाह लाइव विवरण</title>
   <meta property="og:title" content="प्रसूनिता (पूर्वा) संग संबित • शुभ विवाह (२३ जनवरी २०२७)" />
-  <meta property="og:description" content="लाइव उलटी गिनती, द वाइल्ड क्रस्ट रिसॉर्ट (रामनगर) का Google Map व कैलेंडर रिमाइंडर" />
+  <meta property="og:description" content="लाइव उलटी गिनती, द वाइल्ड क्रस्ट रिसॉर्ट (रामनगर) का Google Map व संगीतमय निमंत्रण वीडियो" />
   <meta property="og:image" content="https://gsrana1964.github.io/prasunita-sambit-wedding/page1_prasunita_sambit.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -130,13 +130,59 @@
       width: 100%;
       padding: 14px 16px;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 16px;
       font-weight: 800;
       text-decoration: none;
       border: 2.5px solid #7a1c0a;
       background-color: #fbbf24;
       color: #4a1204;
+      cursor: pointer;
       transition: all 0.35s ease;
+    }
+
+    /* इन-पेज संगीतमय वीडियो प्लेयर (क्लिक करते ही तुरंत आवाज़ के साथ चलेगा) */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #3b0d04 0%, #140401 90%);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      z-index: 5000;
+    }
+    .video-modal.active {
+      display: flex;
+    }
+    .video-box {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .video-box video {
+      width: 100%;
+      max-height: 78vh;
+      border: 3px solid #d4af37;
+      border-radius: 18px;
+      background: #000;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .close-video-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid #fff3b0;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #3b0d04;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -179,10 +225,22 @@
         </div>
       </div>
 
-      <!-- सीधे MP4 वीडियो खोलेगा -->
-      <a class="full-link" id="inviteBlinkBtn" href="./prasunita_sambit_whatsapp.mp4">
-        ✨ पूरा संगीतमय निमंत्रण वीडियो देखें →
-      </a>
+      <!-- क्लिक करते ही सीधे आवाज़ के साथ वीडियो चलेगा -->
+      <button type="button" class="full-link" id="inviteBlinkBtn" onclick="playWeddingVideo()">
+        ✨ पूरा संगीतमय निमंत्रण पत्र देखें →
+      </button>
+    </div>
+  </div>
+
+  <!-- फुल-स्क्रीन वीडियो प्लेयर -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-box">
+      <video id="weddingVideo" controls playsinline preload="auto">
+        <source src="./prasunita_sambit_whatsapp.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="close-video-btn" onclick="closeWeddingVideo()">
+        ← वापस निमंत्रण विवरण पर जाएं
+      </button>
     </div>
   </div>
 
@@ -222,6 +280,29 @@
       }
       isGold = !isGold;
     }, 700);
+
+    // बटन क्लिक होते ही बिना रुके पूरे संगीत के साथ MP4 चलाएं
+    const videoModal = document.getElementById('videoModal');
+    const weddingVideo = document.getElementById('weddingVideo');
+
+    function playWeddingVideo() {
+      videoModal.classList.add('active');
+      weddingVideo.muted = false;
+      weddingVideo.volume = 1.0;
+      weddingVideo.currentTime = 0;
+      const playPromise = weddingVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // यदि किसी ब्राउज़र में प्रतिबंध हो तो तुरंत री-ट्राय करें
+          weddingVideo.play();
+        });
+      }
+    }
+
+    function closeWeddingVideo() {
+      weddingVideo.pause();
+      videoModal.classList.remove('active');
+    }
 
     const petalsContainer = document.getElementById('petalsContainer');
     const petalGradients = [
