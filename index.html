@@ -24,19 +24,15 @@
       padding: 12px;
       color: #fdf5e6;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* ================= गेंदे के फूलों की पंखुड़ियाँ ================= */
+    /* गेंदे के फूलों की पंखुड़ियाँ */
     .petals-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 25;
+      z-index: 30;
     }
 
     .petal {
@@ -48,23 +44,13 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translateY(-40px) rotate(0deg) translateX(0px);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateY(105vh) rotate(540deg) translateX(35px);
-        opacity: 0;
-      }
+      0% { transform: translateY(-40px) rotate(0deg) translateX(0px); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(540deg) translateX(35px); opacity: 0; }
     }
 
-    /* ================= लिफ़ाफ़ा (Envelope Cover) ================= */
+    /* लिफ़ाफ़ा कवर */
     .envelope-screen {
       position: fixed;
       inset: 0;
@@ -76,7 +62,7 @@
       z-index: 50;
       padding: 20px;
       text-align: center;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     .envelope-screen.hidden {
@@ -91,7 +77,7 @@
       border: 3px solid #d4af37;
       border-radius: 26px;
       padding: 32px 22px;
-      background: linear-gradient(165deg, rgba(122, 28, 10, 0.94), rgba(56, 12, 4, 0.97));
+      background: linear-gradient(165deg, rgba(122, 28, 10, 0.96), rgba(56, 12, 4, 0.98));
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.25);
     }
 
@@ -106,7 +92,6 @@
       font-family: 'Rozha One', serif;
       font-size: 32px;
       color: #fff3d1;
-      letter-spacing: 0.5px;
       margin-bottom: 8px;
     }
 
@@ -125,8 +110,8 @@
     }
 
     .seal-btn {
-      width: 118px;
-      height: 118px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
       border: 4px solid #fff3b0;
       background: radial-gradient(circle at 30% 30%, #fbbf24, #b45309);
@@ -135,7 +120,7 @@
       font-size: 20px;
       line-height: 1.25;
       cursor: pointer;
-      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.22), 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
       animation: pulseSeal 1.5s infinite ease-in-out;
       display: inline-flex;
       flex-direction: column;
@@ -154,7 +139,7 @@
       color: #fde68a;
     }
 
-    /* ================= मुख्य कार्ड व्यूअर ================= */
+    /* मुख्य स्लाइड शो व्यूअर */
     .viewer-wrap {
       width: 100%;
       max-width: 440px;
@@ -170,7 +155,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(65, 18, 8, 0.85);
+      background: rgba(65, 18, 8, 0.9);
       border: 1.5px solid #c9942a;
       border-radius: 999px;
       padding: 6px 14px;
@@ -210,7 +195,7 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
     }
 
     .nav-arrow {
@@ -221,7 +206,7 @@
       height: 38px;
       border-radius: 50%;
       border: 1.5px solid #ffd97d;
-      background: rgba(92, 29, 12, 0.72);
+      background: rgba(92, 29, 12, 0.78);
       color: #fff8e7;
       font-size: 18px;
       cursor: pointer;
@@ -239,7 +224,6 @@
       gap: 6px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-top: 2px;
     }
 
     .dot {
@@ -275,17 +259,15 @@
 </head>
 <body>
 
-  <!-- गेंदे के फूलों की पंखुड़ियाँ -->
   <div class="petals-container" id="petalsContainer"></div>
 
-  <!-- लिफ़ाफ़ा स्क्रीन (क्लिक करते ही संगीत और कार्ड शुरू) -->
   <div class="envelope-screen" id="envelopeScreen">
     <div class="env-card">
       <div class="env-shree">॥ श्री गणेशाय नमः ॥</div>
       <div class="env-title">शुभ विवाह निमंत्रण</div>
       <div class="env-couple">प्रसूनिता (पूर्वा) संग संबित</div>
       <div class="env-date">शनिवार, २३ जनवरी २०२७ • रामनगर (उत्तराखण्ड)</div>
-      <button class="seal-btn" id="openCardBtn">
+      <button class="seal-btn" id="openCardBtn" type="button">
         <span>निमंत्रण</span>
         <span>खोलें 🪷</span>
       </button>
@@ -293,37 +275,35 @@
     </div>
   </div>
 
-  <!-- मुख्य 10-पन्ना स्लाइड शो -->
   <div class="viewer-wrap">
     <div class="top-bar">
       <span id="pageIndicator">पन्ना १ / १०</span>
       <div class="top-actions">
-        <button class="ctrl-btn" id="playPauseBtn">⏸ रुकें</button>
-        <button class="ctrl-btn" id="muteBtn">🔊 संगीत</button>
+        <button class="ctrl-btn" id="playPauseBtn" type="button">⏸ रुकें</button>
+        <button class="ctrl-btn" id="muteBtn" type="button">🔊 संगीत</button>
       </div>
     </div>
 
     <div class="slide-stage" id="slideStage">
-      <img id="slideImage" class="slide-img" src="./page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
-      <button class="nav-arrow nav-prev" id="prevBtn" aria-label="पिछला पन्ना">❮</button>
-      <button class="nav-arrow nav-next" id="nextBtn" aria-label="अगला पन्ना">❯</button>
+      <img id="slideImage" class="slide-img" src="page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
+      <button class="nav-arrow nav-prev" id="prevBtn" type="button" aria-label="पिछला पन्ना">❮</button>
+      <button class="nav-arrow nav-next" id="nextBtn" type="button" aria-label="अगला पन्ना">❯</button>
     </div>
 
     <div class="dots" id="dotsContainer"></div>
 
-    <a class="bottom-live-link" href="./live.html">
+    <a class="bottom-live-link" href="live.html">
       📍 विवाह स्थल का नक्शा, उलटी गिनती व कैलेंडर देखें →
     </a>
   </div>
 
-  <!-- पार्श्व संगीत -->
   <audio id="bgMusic" loop preload="auto">
-    <source src="./sua%20re%20sua.mp3" type="audio/mpeg" />
+    <source src="sua%20re%20sua.mp3" type="audio/mpeg" />
   </audio>
 
   <script>
     const totalPages = 10;
-    const pages = Array.from({ length: totalPages }, (_, i) => `./page${i + 1}_prasunita_sambit.png`);
+    const pages = Array.from({ length: totalPages }, (_, i) => `page${i + 1}_prasunita_sambit.png`);
     const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
     const toHindi = (num) => String(num).replace(/\d/g, d => hindiDigits[d]);
 
@@ -340,13 +320,11 @@
     const envelopeScreen = document.getElementById('envelopeScreen');
     const openCardBtn = document.getElementById('openCardBtn');
 
-    // सभी 10 इमेज पहले से लोड करें
     pages.forEach(src => {
       const img = new Image();
       img.src = src;
     });
 
-    // डॉट्स बनाएं
     pages.forEach((_, idx) => {
       const dot = document.createElement('div');
       dot.className = 'dot' + (idx === 0 ? ' active' : '');
@@ -359,7 +337,7 @@
 
     function showSlide(index) {
       currentIndex = (index + totalPages) % totalPages;
-      slideImage.style.opacity = '0.2';
+      slideImage.style.opacity = '0.25';
       setTimeout(() => {
         slideImage.src = pages[currentIndex];
         slideImage.style.opacity = '1';
@@ -388,7 +366,6 @@
       if (isPlaying) startAutoPlay();
     }
 
-    // लिफ़ाफ़ा खोलने पर संगीत व स्लाइडशो शुरू करें
     openCardBtn.addEventListener('click', () => {
       envelopeScreen.classList.add('hidden');
       bgMusic.volume = 0.85;
@@ -425,7 +402,6 @@
       }
     });
 
-    // मोबाइल स्वाइप सपोर्ट
     let touchStartX = 0;
     const stage = document.getElementById('slideStage');
     stage.addEventListener('touchstart', (e) => {
@@ -440,7 +416,6 @@
       }
     }, { passive: true });
 
-    // गेंदे के फूलों की पंखुड़ियाँ जनरेट करें
     const petalsContainer = document.getElementById('petalsContainer');
     const petalColors = ['#fbbf24', '#f59e0b', '#ea580c', '#fde047'];
     for (let i = 0; i < 28; i++) {
