@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>प्रसूनिता (पूर्वा) संग संबित • शुभ विवाह निमंत्रण</title>
   <meta property="og:title" content="प्रसूनिता (पूर्वा) संग संबित • शुभ विवाह (२३ जनवरी २०२७)" />
-  <meta property="og:description" content="लाइव उलटी गिनती, द वाइल्ड क्रस्ट रिसॉर्ट (रामनगर) का Google Map व संगीतमय निमंत्रण पत्र" />
+  <meta property="og:description" content="लाइव उलटी गिनती, द वाइल्ड क्रस्ट रिसॉर्ट (रामनगर) का Google Map व संगीतमय निमंत्रण वीडियो" />
   <meta property="og:image" content="https://gsrana1964.github.io/prasunita-sambit-wedding/page1_prasunita_sambit.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
       overflow-x: hidden;
     }
 
-    /* फूलों की वर्षा — पहले पेज और हर निमंत्रण पन्ने के ऊपर */
+    /* फूलों की वर्षा — पहले पेज और वीडियो दोनों के ऊपर */
     .petals-container {
       position: fixed;
       inset: 0;
@@ -142,8 +142,8 @@
       transition: all 0.35s ease;
     }
 
-    /* फुल-फ्रेम 10-पन्ना संगीतमय व्यूअर (सटीक 9:16 फ्रेम) */
-    .card-modal {
+    /* इन-पेज MP4 प्लेयर — बिना किसी ज़ूम या कटिंग के हूबहू आपका वीडियो चलेगा */
+    .video-modal {
       position: fixed;
       inset: 0;
       background: radial-gradient(circle at center, #5c1d0c 0%, #240803 92%);
@@ -151,120 +151,37 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 10px;
+      padding: 12px;
       z-index: 10000;
     }
-    .card-modal.active {
+    .video-modal.active {
       display: flex;
     }
-    .viewer-box {
+    .video-box {
       width: 100%;
       max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
-    .top-controls {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(58, 14, 5, 0.92);
-      border: 1.5px solid #e0b354;
-      border-radius: 999px;
-      padding: 6px 14px;
-      color: #ffe8a3;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .ctrl-group { display: flex; gap: 6px; }
-    .mini-btn {
-      background: #8b1e0b;
-      color: #fff8e7;
-      border: 1px solid #ffd97d;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .event-banner {
-      width: 100%;
-      background: linear-gradient(135deg, #8b1e0b, #b83214);
-      border: 2px solid #ffd97d;
-      border-radius: 14px;
-      padding: 7px 12px;
-      text-align: center;
-      font-family: 'Rozha One', serif;
-      font-size: 19px;
-      letter-spacing: 0.4px;
-      color: #fff3b0;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-    }
-
-    .frame-stage {
-      position: relative;
-      height: 67vh;
-      max-height: 640px;
+    .video-stage {
+      height: 75vh;
+      max-height: 680px;
       aspect-ratio: 9 / 16;
       max-width: 92vw;
-      background: #fdf6e7;
       border: 3px solid #d4af37;
       border-radius: 20px;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background: #fdf6e7;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
-
-    .frame-stage img {
+    .video-stage video {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: opacity 0.3s ease;
     }
-
-    .arrow-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid #ffd97d;
-      background: rgba(92, 29, 12, 0.85);
-      color: #fff8e7;
-      font-size: 17px;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 25;
-    }
-    .arrow-prev { left: 6px; }
-    .arrow-next { right: 6px; }
-
-    .dots-row {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 232, 163, 0.35);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .dot.active { width: 22px; border-radius: 999px; background: #fbbf24; }
-
     .back-btn {
       width: 100%;
       padding: 11px 16px;
@@ -319,45 +236,27 @@
         </div>
       </div>
 
-      <button type="button" class="full-link" id="inviteBlinkBtn" onclick="openInvitationSlides()">
+      <button type="button" class="full-link" id="inviteBlinkBtn" onclick="playWeddingVideo()">
         ✨ पूरा संगीतमय निमंत्रण पत्र देखें →
       </button>
     </div>
   </div>
 
-  <!-- दूसरा दृश्य: फुल-फ्रेम 10-पन्ना संगीतमय निमंत्रण पत्र -->
-  <div class="card-modal" id="cardModal">
-    <div class="viewer-box">
-      <div class="top-controls">
-        <span id="pageIndicator">पन्ना १ / १०</span>
-        <div class="ctrl-group">
-          <button type="button" class="mini-btn" id="playPauseBtn" onclick="togglePlay()">⏸ रुकें</button>
-          <button type="button" class="mini-btn" id="muteBtn" onclick="toggleMute()">🔊 संगीत</button>
-        </div>
+  <!-- MP4 वीडियो प्लेयर -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-box">
+      <div class="video-stage">
+        <video id="weddingVideo" controls playsinline preload="auto">
+          <source src="./prasunita_sambit_whatsapp.mp4?v=20" type="video/mp4" />
+        </video>
       </div>
-
-      <div class="event-banner" id="eventBanner">॥ शुभ विवाह निमंत्रण • श्री गणेशाय नमः ॥</div>
-
-      <div class="frame-stage" id="frameStage">
-        <img id="slideImage" src="./page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
-        <button type="button" class="arrow-btn arrow-prev" onclick="changeSlide(-1)">❮</button>
-        <button type="button" class="arrow-btn arrow-next" onclick="changeSlide(1)">❯</button>
-      </div>
-
-      <div class="dots-row" id="dotsRow"></div>
-
-      <button type="button" class="back-btn" onclick="closeInvitationSlides()">
+      <button type="button" class="back-btn" onclick="closeWeddingVideo()">
         ← वापस उलटी गिनती व कार्यक्रम स्थल पर जाएं
       </button>
     </div>
   </div>
 
-  <audio id="bgMusic" loop preload="auto">
-    <source src="./sua%20re%20sua.mp3" type="audio/mpeg" />
-  </audio>
-
   <script>
-    const toHindi = (n) => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]);
     const target = new Date('2027-01-23T19:00:00+05:30').getTime();
 
     function updateClock() {
@@ -392,147 +291,21 @@
       isGold = !isGold;
     }, 700);
 
-    const pageTitles = [
-      '॥ शुभ विवाह निमंत्रण • श्री गणेशाय नमः ॥',
-      '॥ प्रसूनिता (पूर्वा) संग संबित • परिणय सूत्र ॥',
-      '॥ स्नेहिल आमंत्रण व पारिवारिक संदेश ॥',
-      '॥ गणेश पूजन एवं मांगलिक शुभारंभ ॥',
-      '॥ सुवाल पथाई एवं पारंपरिक रस्में ॥',
-      '॥ हल्दी उत्सव एवं महिला संगीत ॥',
-      '॥ शुभ बारात स्वागत एवं पाणिग्रहण संस्कार ॥',
-      '॥ प्रीतिभोज एवं आशीर्वाद समारोह ॥',
-      '॥ दर्शनाभिलाषी एवं विनीत परिवारजन ॥',
-      '॥ कार्यक्रम स्थल • द वाइल्ड क्रस्ट रिसॉर्ट ॥'
-    ];
+    const videoModal = document.getElementById('videoModal');
+    const weddingVideo = document.getElementById('weddingVideo');
 
-    const totalPages = 10;
-    const rawPages = Array.from({ length: totalPages }, (_, i) => `./page${i + 1}_prasunita_sambit.png`);
-    const finalPages = [...rawPages];
-
-    // पन्ना 2 में कार्ड ठीक बीच (center) में है और बाएँ-दाएँ दोनों तरफ़ काला भाग है — बीच वाले भाग को सटीक काटें
-    function trimBlackBars(imgEl, idx) {
-      const w = imgEl.naturalWidth;
-      const h = imgEl.naturalHeight;
-      if (!w || !h) return imgEl.src;
-
-      if (idx === 1) {
-        const startX = Math.floor(w * 0.28);
-        const cropW = Math.floor(w * 0.44);
-        const out = document.createElement('canvas');
-        out.width = cropW;
-        out.height = h;
-        out.getContext('2d').drawImage(imgEl, startX, 0, cropW, h, 0, 0, cropW, h);
-        return out.toDataURL('image/jpeg', 0.95);
-      }
-
-      return imgEl.src;
+    function playWeddingVideo() {
+      videoModal.classList.add('active');
+      weddingVideo.muted = false;
+      weddingVideo.volume = 1.0;
+      weddingVideo.currentTime = 0;
+      weddingVideo.play().catch(() => {});
     }
 
-    rawPages.forEach((src, idx) => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          finalPages[idx] = trimBlackBars(img, idx);
-          if (idx === currentIndex) {
-            slideImage.src = finalPages[idx];
-          }
-        } catch (e) {}
-      };
-      img.src = src;
-    });
-
-    let currentIndex = 0;
-    let isPlaying = true;
-    let timer = null;
-
-    const cardModal = document.getElementById('cardModal');
-    const slideImage = document.getElementById('slideImage');
-    const pageIndicator = document.getElementById('pageIndicator');
-    const eventBanner = document.getElementById('eventBanner');
-    const dotsRow = document.getElementById('dotsRow');
-    const bgMusic = document.getElementById('bgMusic');
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const muteBtn = document.getElementById('muteBtn');
-
-    for (let i = 0; i < totalPages; i++) {
-      const d = document.createElement('div');
-      d.className = 'dot' + (i === 0 ? ' active' : '');
-      d.onclick = () => { showSlide(i); resetTimer(); };
-      dotsRow.appendChild(d);
+    function closeWeddingVideo() {
+      weddingVideo.pause();
+      videoModal.classList.remove('active');
     }
-
-    function showSlide(idx) {
-      currentIndex = (idx + totalPages) % totalPages;
-      slideImage.style.opacity = '0.2';
-      setTimeout(() => {
-        slideImage.src = finalPages[currentIndex];
-        slideImage.style.opacity = '1';
-      }, 130);
-
-      pageIndicator.textContent = `पन्ना ${toHindi(currentIndex + 1)} / ${toHindi(totalPages)}`;
-      eventBanner.textContent = pageTitles[currentIndex];
-      document.querySelectorAll('.dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentIndex);
-      });
-    }
-
-    function startTimer() {
-      stopTimer();
-      timer = setInterval(() => {
-        if (isPlaying) showSlide(currentIndex + 1);
-      }, 6500);
-    }
-
-    function stopTimer() {
-      if (timer) clearInterval(timer);
-    }
-
-    function resetTimer() {
-      if (isPlaying) startTimer();
-    }
-
-    function changeSlide(step) {
-      showSlide(currentIndex + step);
-      resetTimer();
-    }
-
-    function openInvitationSlides() {
-      cardModal.classList.add('active');
-      showSlide(0);
-      bgMusic.muted = false;
-      bgMusic.volume = 0.9;
-      bgMusic.currentTime = 0;
-      bgMusic.play().catch(() => {});
-      isPlaying = true;
-      playPauseBtn.textContent = '⏸ रुकें';
-      startTimer();
-    }
-
-    function closeInvitationSlides() {
-      bgMusic.pause();
-      stopTimer();
-      cardModal.classList.remove('active');
-    }
-
-    function togglePlay() {
-      isPlaying = !isPlaying;
-      playPauseBtn.textContent = isPlaying ? '⏸ रुकें' : '▶ चलाएं';
-      if (isPlaying) startTimer();
-      else stopTimer();
-    }
-
-    function toggleMute() {
-      bgMusic.muted = !bgMusic.muted;
-      muteBtn.textContent = bgMusic.muted ? '🔇 बंद' : '🔊 संगीत';
-    }
-
-    let startX = 0;
-    const stage = document.getElementById('frameStage');
-    stage.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
-    stage.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].screenX - startX;
-      if (Math.abs(diff) > 40) changeSlide(diff < 0 ? 1 : -1);
-    }, { passive: true });
 
     const petalsContainer = document.getElementById('petalsContainer');
     const petalGradients = [
