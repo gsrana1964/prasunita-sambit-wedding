@@ -24,19 +24,20 @@
       overflow-x: hidden;
     }
 
-    /* फूलों की वर्षा */
+    /* पहले पेज और MP4 वीडियो—दोनों के ऊपर दिखने वाली फूलों की वर्षा */
     .petals-container {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 9999;
+      z-index: 20000;
     }
     .petal {
       position: absolute;
       top: -50px;
       border-radius: 75% 15% 75% 15%;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
       animation: fallSway linear infinite;
     }
     @keyframes fallSway {
@@ -141,7 +142,7 @@
       transition: all 0.35s ease;
     }
 
-    /* इन-पेज संगीतमय वीडियो प्लेयर (क्लिक करते ही तुरंत आवाज़ के साथ चलेगा) */
+    /* इन-पेज संगीतमय वीडियो प्लेयर (इसके ऊपर भी फूलों की वर्षा चलेगी) */
     .video-modal {
       position: fixed;
       inset: 0;
@@ -163,14 +164,30 @@
       flex-direction: column;
       align-items: center;
       gap: 12px;
+      position: relative;
+      z-index: 5010;
     }
-    .video-box video {
+    .video-stage {
+      position: relative;
       width: 100%;
-      max-height: 78vh;
       border: 3px solid #d4af37;
       border-radius: 18px;
+      overflow: hidden;
       background: #000;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .video-stage video {
+      width: 100%;
+      max-height: 78vh;
+      display: block;
+    }
+    /* वीडियो फ्रेम के ठीक अंदर भी फूलों की वर्षा */
+    .video-petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
     }
     .close-video-btn {
       width: 100%;
@@ -225,19 +242,21 @@
         </div>
       </div>
 
-      <!-- क्लिक करते ही सीधे आवाज़ के साथ वीडियो चलेगा -->
       <button type="button" class="full-link" id="inviteBlinkBtn" onclick="playWeddingVideo()">
         ✨ पूरा संगीतमय निमंत्रण पत्र देखें →
       </button>
     </div>
   </div>
 
-  <!-- फुल-स्क्रीन वीडियो प्लेयर -->
+  <!-- फुल-स्क्रीन वीडियो प्लेयर (इसके ऊपर भी फूलों की वर्षा होगी) -->
   <div class="video-modal" id="videoModal">
     <div class="video-box">
-      <video id="weddingVideo" controls playsinline preload="auto">
-        <source src="./prasunita_sambit_whatsapp.mp4" type="video/mp4" />
-      </video>
+      <div class="video-stage">
+        <div class="video-petals" id="videoPetals"></div>
+        <video id="weddingVideo" controls playsinline preload="auto">
+          <source src="./prasunita_sambit_whatsapp.mp4" type="video/mp4" />
+        </video>
+      </div>
       <button type="button" class="close-video-btn" onclick="closeWeddingVideo()">
         ← वापस निमंत्रण विवरण पर जाएं
       </button>
@@ -281,7 +300,6 @@
       isGold = !isGold;
     }, 700);
 
-    // बटन क्लिक होते ही बिना रुके पूरे संगीत के साथ MP4 चलाएं
     const videoModal = document.getElementById('videoModal');
     const weddingVideo = document.getElementById('weddingVideo');
 
@@ -293,7 +311,6 @@
       const playPromise = weddingVideo.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // यदि किसी ब्राउज़र में प्रतिबंध हो तो तुरंत री-ट्राय करें
           weddingVideo.play();
         });
       }
@@ -304,25 +321,31 @@
       videoModal.classList.remove('active');
     }
 
-    const petalsContainer = document.getElementById('petalsContainer');
-    const petalGradients = [
-      'linear-gradient(135deg, #fde047, #f59e0b)',
-      'linear-gradient(135deg, #fb923c, #ea580c)',
-      'linear-gradient(135deg, #facc15, #d97706)',
-      'linear-gradient(135deg, #f43f5e, #be123c)'
-    ];
-    for (let i = 0; i < 55; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal';
-      const size = 18 + Math.random() * 10;
-      p.style.width = `${size}px`;
-      p.style.height = `${size * 0.65}px`;
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.background = petalGradients[i % petalGradients.length];
-      p.style.animationDuration = `${4.5 + Math.random() * 4.5}s`;
-      p.style.animationDelay = `${Math.random() * 4}s`;
-      petalsContainer.appendChild(p);
+    function fillPetals(containerId, count) {
+      const container = document.getElementById(containerId);
+      const petalGradients = [
+        'linear-gradient(135deg, #fde047, #f59e0b)',
+        'linear-gradient(135deg, #fb923c, #ea580c)',
+        'linear-gradient(135deg, #facc15, #d97706)',
+        'linear-gradient(135deg, #f43f5e, #be123c)'
+      ];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 16 + Math.random() * 9;
+        p.style.width = `${size}px`;
+        p.style.height = `${size * 0.65}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.background = petalGradients[i % petalGradients.length];
+        p.style.animationDuration = `${4.5 + Math.random() * 4.5}s`;
+        p.style.animationDelay = `${Math.random() * 4}s`;
+        container.appendChild(p);
+      }
     }
+
+    // पहले पेज और MP4 वीडियो—दोनों में फूलों की वर्षा भरें
+    fillPetals('petalsContainer', 50);
+    fillPetals('videoPetals', 45);
   </script>
 </body>
 </html>
