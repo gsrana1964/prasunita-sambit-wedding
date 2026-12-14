@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>प्रसूनिता (पूर्वा) एवं संबित — शुभ विवाह निमंत्रण</title>
+  <title>प्रसूनिता (पूर्वा) संग संबित — शुभ विवाह निमंत्रण</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -21,7 +21,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 12px;
       color: #fdf5e6;
       overflow-x: hidden;
       position: relative;
@@ -35,945 +35,426 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
       overflow: hidden;
+      z-index: 25;
     }
 
     .petal {
       position: absolute;
-      top: -30px;
-      border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+      top: -40px;
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
       opacity: 0.85;
-      animation: fallPetal linear infinite;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      animation: fall linear infinite;
     }
 
-    @keyframes fallPetal {
+    @keyframes fall {
       0% {
-        transform: translateY(-20px) rotate(0deg) translateX(0px);
-        opacity: 0.9;
+        transform: translateY(-40px) rotate(0deg) translateX(0px);
+        opacity: 0;
       }
-      50% {
-        transform: translateY(50vh) rotate(180deg) translateX(22px);
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.85;
       }
       100% {
-        transform: translateY(105vh) rotate(360deg) translateX(-18px);
-        opacity: 0.2;
+        transform: translateY(105vh) rotate(540deg) translateX(35px);
+        opacity: 0;
       }
     }
 
-    /* ================= १. लिफ़ाफ़ा कवर ================= */
-    .envelope-cover {
+    /* ================= लिफ़ाफ़ा (Envelope Cover) ================= */
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #6e1f0d 0%, #2d0b04 85%);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      animation: fadeIn 0.5s ease;
-      z-index: 5;
-    }
-
-    .envelope-cover.hidden {
-      display: none;
-    }
-
-    .top-mantra-pill {
-      background: rgba(34, 24, 16, 0.88);
-      color: #fff8e7;
-      padding: 7px 22px;
-      border-radius: 25px;
-      font-size: 14px;
-      margin-bottom: 10px;
-      border: 1px solid rgba(243, 198, 105, 0.65);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .hint-pill {
-      background: rgba(45, 30, 18, 0.9);
-      color: #fde68a;
-      padding: 6px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 22px;
-    }
-
-    .envelope-box {
-      width: 390px;
-      max-width: 92vw;
-      height: 270px;
-      background: linear-gradient(145deg, #fbf4e8, #f2e4cf);
-      border: 2px solid #b85d43;
-      border-radius: 8px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding-bottom: 22px;
-      transition: transform 0.3s ease;
-    }
-
-    .envelope-box:hover {
-      transform: translateY(-3px);
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 145px;
-      background: #ead9be;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top: 2px solid #b85d43;
-    }
-
-    .wax-seal-btn {
-      position: relative;
-      z-index: 5;
-      margin-bottom: 12px;
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #dc2626, #881313);
-      border: 3px solid #f59e0b;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
-      color: #fffbeb;
-      font-size: 28px;
-      cursor: pointer;
-      display: flex;
       justify-content: center;
       align-items: center;
-      animation: pulseSeal 2s infinite;
+      z-index: 50;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(245, 158, 11, 0.4); }
-      50% { transform: scale(1.09); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.75); }
+    .envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .env-card {
+      width: 100%;
+      max-width: 410px;
+      border: 3px solid #d4af37;
+      border-radius: 26px;
+      padding: 32px 22px;
+      background: linear-gradient(165deg, rgba(122, 28, 10, 0.94), rgba(56, 12, 4, 0.97));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    .env-shree {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 18px;
+      color: #ffd97d;
+      margin-bottom: 10px;
     }
 
     .env-title {
       font-family: 'Rozha One', serif;
-      font-size: 25px;
-      color: #7c2d12;
-    }
-
-    .env-date {
-      font-size: 12.5px;
-      color: #5c2d16;
-      font-weight: 600;
-      margin-top: 3px;
-    }
-
-    /* ================= २. बहु-पृष्ठीय निमंत्रण कार्ड ================= */
-    .card-book {
-      display: none;
-      width: 440px;
-      max-width: 95vw;
-      min-height: 720px;
-      background-color: #8c2d19;
-      background-image: radial-gradient(#d97706 1.2px, transparent 1.2px);
-      background-size: 60px 60px;
-      border: 3px solid #f59e0b;
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
-      padding: 14px;
-      animation: fadeIn 0.5s ease;
-      z-index: 5;
-    }
-
-    .card-book.active {
-      display: flex;
-    }
-
-    .inner-frame {
-      width: 100%;
-      border: 2px double rgba(253, 230, 138, 0.7);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      background: rgba(132, 38, 20, 0.95);
-    }
-
-    .top-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .dots-bar {
-      display: flex;
-      justify-content: center;
-      flex: 1;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 16px;
-      height: 8px;
-      border-radius: 4px;
-      background: rgba(253, 230, 138, 0.3);
-      cursor: pointer;
-      transition: background 0.3s ease;
-    }
-
-    .dot.active {
-      background: #fbbf24;
-    }
-
-    .mini-ctrl-btn {
-      background: rgba(58, 16, 8, 0.85);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: 14px;
-      padding: 4px 9px;
-      font-size: 11px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .page {
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      animation: pageTurnSlow 0.9s ease;
-    }
-
-    .page.active {
-      display: flex;
-    }
-
-    @keyframes pageTurnSlow {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* पन्ना १ से ९ की मुख्य इमेजेज़ का स्टाइल */
-    .cover-art-wrap {
-      position: relative;
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1.5px solid #f59e0b;
-      background: #fdf6e7;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      min-height: 550px;
-      max-height: 565px;
-    }
-
-    .cover-art-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* पन्ना १ के किनारों की हल्की काली पट्टी हटाने के लिए ज़ूम */
-    .page-1-zoom {
-      transform: scale(1.16);
-      transform-origin: center center;
-    }
-
-    /* पन्ना २ के किनारों की काली पट्टियाँ हटाने के लिए ज़ूम */
-    .page-2-zoom {
-      transform: scale(2.85);
-      transform-origin: center center;
-      object-fit: contain !important;
-    }
-
-    /* पन्ना ९ का फ़ॉलबैक कार्ड (यदि इमेज न मिले तो अपने आप दिखेगा) */
-    .fallback-p9 {
-      display: none;
-      width: 100%;
-      height: 100%;
-      min-height: 550px;
-      background: linear-gradient(180deg, #fffdf7 0%, #f7e4b2 55%, #e6c17a 100%);
-      color: #4a1508;
-      padding: 20px 14px;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 4px double #9a3412;
-      border-radius: 6px;
-    }
-
-    .fallback-p9 h2 {
-      font-family: 'Rozha One', serif;
       font-size: 32px;
-      color: #8c2d19;
-      margin-top: 8px;
-    }
-
-    .fallback-p9 .sub-quote {
-      font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 18px;
-      color: #7c2d12;
-      line-height: 1.45;
-    }
-
-    .fallback-p9 .p9-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      text-align: left;
-      font-size: 13px;
-      line-height: 1.6;
-      background: rgba(255, 255, 255, 0.65);
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #d97706;
-    }
-
-    .fallback-p9 .p9-grid h4 {
-      font-family: 'Rozha One', serif;
-      font-size: 16px;
-      color: #8c2d19;
-      margin-bottom: 3px;
-    }
-
-    .section-heading {
-      font-family: 'Rozha One', serif;
-      font-size: 25px;
-      color: #fde68a;
+      color: #fff3d1;
+      letter-spacing: 0.5px;
       margin-bottom: 8px;
     }
 
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 8px 0 12px;
-    }
-
-    .time-box {
-      background: rgba(58, 16, 8, 0.82);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: 6px;
-      padding: 8px 4px;
-    }
-
-    .time-box .num {
-      font-size: 21px;
+    .env-couple {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 22px;
       font-weight: 700;
-      color: #fde68a;
-      display: block;
-    }
-
-    .time-box .lbl {
-      font-size: 11px;
-      color: #fcd34d;
-    }
-
-    .venue-card {
-      background: #fdf6e7;
-      color: #451a03;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-      border: 1px solid #d97706;
-      outline: 1px dashed #b45309;
-      outline-offset: -4px;
-    }
-
-    .venue-card h4 {
-      font-family: 'Rozha One', serif;
-      font-size: 18px;
-      color: #8c2d19;
-      margin-bottom: 3px;
-    }
-
-    .venue-card p {
-      font-size: 12px;
-      color: #292524;
-      line-height: 1.45;
-      margin-bottom: 7px;
-    }
-
-    .btn-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .action-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 12px;
-      border-radius: 18px;
-      border: 1px solid #b45309;
-      background: #fffbeb;
-      color: #8c2d19;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    }
-
-    .family-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      text-align: left;
-      background: rgba(58, 16, 8, 0.78);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #fff8e7;
-    }
-
-    .family-grid h4 {
-      font-family: 'Rozha One', serif;
       color: #fbbf24;
-      font-size: 15px;
-      margin-bottom: 2px;
-    }
-
-    .swagat-box {
-      margin-top: 7px;
-      font-size: 13px;
-      color: #fde68a;
-      background: rgba(58, 16, 8, 0.72);
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-    }
-
-    .live-link-box {
-      margin-top: 8px;
-      padding: 9px 10px;
-      background: rgba(255, 248, 230, 0.94);
-      border: 1.5px dashed #f59e0b;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .live-link-box p {
-      font-size: 12px;
-      font-weight: 700;
-      color: #7a1c0a;
-      line-height: 1.4;
       margin-bottom: 6px;
     }
 
-    .live-link-anchor {
-      display: inline-block;
-      padding: 6px 10px;
-      background: #8c2d19;
-      color: #fff8e7;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 6px;
-      border: 1px solid #fbbf24;
-      word-break: break-all;
+    .env-date {
+      font-size: 15px;
+      color: #f5deb3;
+      margin-bottom: 26px;
     }
 
-    .page-footer {
-      margin-top: 9px;
-    }
-
-    .nav-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .nav-btn {
-      background: #fde68a;
-      color: #5c1d0c;
-      border: 1.5px solid #f59e0b;
-      padding: 7px 16px;
-      border-radius: 22px;
-      font-size: 12.5px;
-      font-weight: 700;
+    .seal-btn {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 4px solid #fff3b0;
+      background: radial-gradient(circle at 30% 30%, #fbbf24, #b45309);
+      color: #3b0d04;
+      font-family: 'Rozha One', serif;
+      font-size: 20px;
+      line-height: 1.25;
       cursor: pointer;
+      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.22), 0 12px 30px rgba(0, 0, 0, 0.5);
+      animation: pulseSeal 1.5s infinite ease-in-out;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
-    .nav-btn.secondary {
-      background: rgba(58, 16, 8, 0.85);
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .env-hint {
+      margin-top: 18px;
+      font-size: 14px;
       color: #fde68a;
     }
 
-    .page-count {
-      font-size: 11.5px;
-      color: #fcd34d;
-      margin-top: 6px;
+    /* ================= मुख्य कार्ड व्यूअर ================= */
+    .viewer-wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(65, 18, 8, 0.85);
+      border: 1.5px solid #c9942a;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #8b1e0b;
+      color: #fff6dc;
+      border: 1px solid #e0b354;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #f9eed6;
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.45s ease;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #ffd97d;
+      background: rgba(92, 29, 12, 0.72);
+      color: #fff8e7;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 15;
+    }
+
+    .nav-prev { left: 8px; }
+    .nav-next { right: 8px; }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 232, 163, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #fbbf24;
+    }
+
+    .bottom-live-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #3b0d04;
+      border: 2px solid #fff3b0;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
     }
   </style>
 </head>
 <body>
 
-  <!-- गेंदे के फूलों की वर्षा -->
+  <!-- गेंदे के फूलों की पंखुड़ियाँ -->
   <div class="petals-container" id="petalsContainer"></div>
 
-  <!-- पृष्ठभूमि संगीत -->
+  <!-- लिफ़ाफ़ा स्क्रीन (क्लिक करते ही संगीत और कार्ड शुरू) -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="env-card">
+      <div class="env-shree">॥ श्री गणेशाय नमः ॥</div>
+      <div class="env-title">शुभ विवाह निमंत्रण</div>
+      <div class="env-couple">प्रसूनिता (पूर्वा) संग संबित</div>
+      <div class="env-date">शनिवार, २३ जनवरी २०२७ • रामनगर (उत्तराखण्ड)</div>
+      <button class="seal-btn" id="openCardBtn">
+        <span>निमंत्रण</span>
+        <span>खोलें 🪷</span>
+      </button>
+      <div class="env-hint">संगीतमय निमंत्रण देखने के लिए मुहर पर स्पर्श करें</div>
+    </div>
+  </div>
+
+  <!-- मुख्य 10-पन्ना स्लाइड शो -->
+  <div class="viewer-wrap">
+    <div class="top-bar">
+      <span id="pageIndicator">पन्ना १ / १०</span>
+      <div class="top-actions">
+        <button class="ctrl-btn" id="playPauseBtn">⏸ रुकें</button>
+        <button class="ctrl-btn" id="muteBtn">🔊 संगीत</button>
+      </div>
+    </div>
+
+    <div class="slide-stage" id="slideStage">
+      <img id="slideImage" class="slide-img" src="./page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
+      <button class="nav-arrow nav-prev" id="prevBtn" aria-label="पिछला पन्ना">❮</button>
+      <button class="nav-arrow nav-next" id="nextBtn" aria-label="अगला पन्ना">❯</button>
+    </div>
+
+    <div class="dots" id="dotsContainer"></div>
+
+    <a class="bottom-live-link" href="./live.html">
+      📍 विवाह स्थल का नक्शा, उलटी गिनती व कैलेंडर देखें →
+    </a>
+  </div>
+
+  <!-- पार्श्व संगीत -->
   <audio id="bgMusic" loop preload="auto">
-    <source src="sua re sua.mp3" type="audio/mpeg" />
+    <source src="./sua%20re%20sua.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- ================= मुख्य आवरण: लिफ़ाफ़ा ================= -->
-  <div class="envelope-cover" id="envelopeCover">
-    <div class="top-mantra-pill">॥ श्री गणेशाय नमः ॥</div>
-    <div class="hint-pill">मुहर को स्पर्श कर निमंत्रण खोलें</div>
-
-    <div class="envelope-box">
-      <div class="envelope-flap"></div>
-      <button class="wax-seal-btn" onclick="openCard()" title="निमंत्रण खोलें">&#10047;</button>
-      <div class="env-title">प्रसूनिता (पूर्वा) संग संबित</div>
-      <div class="env-date">२२ – २४ जनवरी २०२७ • जिम कार्बेट, रामनगर</div>
-    </div>
-  </div>
-
-  <!-- ================= बहु-पृष्ठीय निमंत्रण पुस्तिका ================= -->
-  <div class="card-book" id="cardBook">
-    <div class="inner-frame">
-
-      <div class="top-controls">
-        <button class="mini-ctrl-btn" id="pauseBtn" onclick="toggleAutoPlay()">&#10074;&#10074; रोकें</button>
-        <div class="dots-bar">
-          <div class="dot active" id="dot-1" onclick="manualGoTo(1)" title="पन्ना १"></div>
-          <div class="dot" id="dot-2" onclick="manualGoTo(2)" title="पन्ना २"></div>
-          <div class="dot" id="dot-3" onclick="manualGoTo(3)" title="पन्ना ३"></div>
-          <div class="dot" id="dot-4" onclick="manualGoTo(4)" title="पन्ना ४"></div>
-          <div class="dot" id="dot-5" onclick="manualGoTo(5)" title="पन्ना ५"></div>
-          <div class="dot" id="dot-6" onclick="manualGoTo(6)" title="पन्ना ६"></div>
-          <div class="dot" id="dot-7" onclick="manualGoTo(7)" title="पन्ना ७"></div>
-          <div class="dot" id="dot-8" onclick="manualGoTo(8)" title="पन्ना ८"></div>
-          <div class="dot" id="dot-9" onclick="manualGoTo(9)" title="पन्ना ९"></div>
-          <div class="dot" id="dot-10" onclick="manualGoTo(10)" title="पन्ना १०"></div>
-        </div>
-        <button class="mini-ctrl-btn" id="muteBtn" onclick="toggleMusic()">&#128266; संगीत</button>
-      </div>
-
-      <!-- पन्ना १ -->
-      <div class="page active" id="page-1">
-        <div class="cover-art-wrap">
-          <img class="page-1-zoom" src="page1_prasunita_sambit.png" alt="प्रसूनिता (पूर्वा) संग संबित" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="closeCard()">लिफ़ाफ़ा</button>
-            <button class="nav-btn" onclick="manualGoTo(2)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-1">पन्ना १ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना २ -->
-      <div class="page" id="page-2">
-        <div class="cover-art-wrap">
-          <img class="page-2-zoom" src="page2_prasunita_sambit.png" alt="अटूट बंधन में बँधे प्रसूनिता (पूर्वा) संग संबित" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(1)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(3)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-2">पन्ना २ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ३ -->
-      <div class="page" id="page-3">
-        <div class="cover-art-wrap">
-          <img src="page3_prasunita_sambit.png" alt="गणेश वंदना एवं वर-वधू परिचय" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(2)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(4)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-3">पन्ना ३ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ४ -->
-      <div class="page" id="page-4">
-        <div class="cover-art-wrap">
-          <img src="page4_prasunita_sambit.png" alt="गणेश पूजन • शुक्रवार, २२ जनवरी २०२७" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(3)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(5)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-4">पन्ना ४ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ५ -->
-      <div class="page" id="page-5">
-        <div class="cover-art-wrap">
-          <img src="page5_prasunita_sambit.png" alt="सुवाल पथाई • शनिवार, २३ जनवरी २०२७" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(4)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(6)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-5">पन्ना ५ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ६ -->
-      <div class="page" id="page-6">
-        <div class="cover-art-wrap">
-          <img src="page6_prasunita_sambit.png" alt="सुवाल पथाई • दिनांक २३.०१.२०२७" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(5)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(7)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-6">पन्ना ६ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ७ -->
-      <div class="page" id="page-7">
-        <div class="cover-art-wrap">
-          <img src="page7_prasunita_sambit.png" alt="हल्दी समारोह • शनिवार, २३ जनवरी २०२७" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(6)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(8)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-7">पन्ना ७ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ८ -->
-      <div class="page" id="page-8">
-        <div class="cover-art-wrap">
-          <img src="page8_prasunita_sambit.png" alt="शुभ-विवाह एवं विदाई • २३-२४ जनवरी २०२७" />
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(7)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(9)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-8">पन्ना ८ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना ९ (इमेज + ऑटोमैटिक फ़ॉलबैक) -->
-      <div class="page" id="page-9">
-        <div class="cover-art-wrap">
-          <img
-            src="page9_prasunita_sambit.png"
-            alt="दर्शनाभिलाषी एवं विनीत — राणा परिवार"
-            onerror="this.style.display='none'; document.getElementById('p9Fallback').style.display='flex';"
-          />
-          <div class="fallback-p9" id="p9Fallback">
-            <div>
-              <h2>॥ शुभ विवाह ॥</h2>
-              <div class="sub-quote">आपकी गरिमामयी उपस्थिति<br>हमारे उत्सव को पूर्ण बनाएगी</div>
-            </div>
-            <div class="p9-grid">
-              <div>
-                <h4>दर्शनाभिलाषी :</h4>
-                आर. एस. राणा<br>
-                एस. एस. राणा<br>
-                जी. एस. राणा<br>
-                समस्त राणा एवं मेहरा परिवारजन
-              </div>
-              <div>
-                <h4>विनीत :</h4>
-                श्रीमती किरन राणा एवं<br>
-                श्री बिपिन सिंह राणा<br>
-                नेहरू कालोनी, देहरादून (उत्तराखण्ड)<br>
-                मो० - ७४५४९१९८७८, ९४११७०३९४४
-              </div>
-            </div>
-            <div style="font-size: 14px; font-weight: 700; color: #7c2d12;">
-              स्वागतोत्सुक : प्रसुन सिंह राणा
-            </div>
-            <div style="font-size: 13px; font-weight: 600; color: #451a03;">
-              कार्यक्रम स्थल : द वाइल्ड क्रस्ट रिसॉर्ट, ढिकुली, रामनगर (उत्तराखण्ड)
-            </div>
-          </div>
-        </div>
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(8)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(10)">आगे बढ़ें &rarr;</button>
-          </div>
-          <div class="page-count" id="count-9">पन्ना ९ / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-      <!-- पन्ना १०: शेष समय, लोकेशन मैप एवं कैलेंडर -->
-      <div class="page" id="page-10">
-        <div>
-          <div class="section-heading">शुभ विवाह में शेष</div>
-
-          <div class="countdown-grid">
-            <div class="time-box"><span class="num" id="days">००</span><span class="lbl">दिन</span></div>
-            <div class="time-box"><span class="num" id="hours">००</span><span class="lbl">घंटे</span></div>
-            <div class="time-box"><span class="num" id="mins">००</span><span class="lbl">मिनट</span></div>
-            <div class="time-box"><span class="num" id="secs">००</span><span class="lbl">सेकंड</span></div>
-          </div>
-
-          <div class="venue-card">
-            <h4>कार्यक्रम स्थल</h4>
-            <p>द वाइल्ड क्रस्ट रिर्सोट, ढिकुली, रानीखेत रोड,<br>जिम कार्बेट, रामनगर (उत्तराखण्ड) २४४७१५</p>
-            <div class="btn-row">
-              <a class="action-pill" href="https://maps.app.goo.gl/h2mNp58fU67gJtdf7" target="_blank">&#128205; नक्शे में देखें</a>
-              <a class="action-pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%A4%B6%E0%A5%81%E0%A4%AD-%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9+-+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%82%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A4%BE+%E0%A4%8F%E0%A4%B5%E0%A4%82+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%BF%E0%A4%A4&dates=20270123T133000Z/20270123T183000Z&location=The+Wild+Crest+Resort,+Jim+Corbett,+Ramnagar" target="_blank">&#128197; कैलेंडर में जोड़ें</a>
-            </div>
-          </div>
-
-          <div class="family-grid">
-            <div>
-              <h4>दर्शनाभिलाषी :</h4>
-              आर. एस. राणा<br>
-              एस. एस. राणा<br>
-              जी. एस. राणा<br>
-              समस्त राणा एवं मेहरा परिवारजन
-            </div>
-            <div>
-              <h4>विनीत :</h4>
-              श्रीमती किरन राणा एवं<br>
-              श्री बिपिन सिंह राणा<br>
-              नेहरू कालोनी, देहरादून (उत्तराखण्ड)<br>
-              मो० - ७४५४९१९८७८, ९४११७०३९४४
-            </div>
-          </div>
-
-          <div class="swagat-box">
-            <strong>स्वागतोत्सुक :</strong> प्रसुन सिंह राणा
-          </div>
-
-          <div class="live-link-box">
-            <p>📍 विवाह स्थल का नक्शा व कैलेंडर में तारीख सेव करने के लिए नीचे दिए गए लिंक पर क्लिक करें:</p>
-            <a class="live-link-anchor" href="https://gsrana1964.github.io/prasunita-sambit-wedding/live.html" target="_blank" rel="noopener">
-              https://gsrana1964.github.io/prasunita-sambit-wedding/live.html
-            </a>
-          </div>
-        </div>
-
-        <div class="page-footer">
-          <div class="nav-buttons">
-            <button class="nav-btn secondary" onclick="manualGoTo(9)">&larr; पीछे</button>
-            <button class="nav-btn" onclick="manualGoTo(1)">पन्ना १ &#8635;</button>
-          </div>
-          <div class="page-count" id="count-10">पन्ना १० / १० • अगले पन्ने में १० से.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
   <script>
-    const bgMusic = document.getElementById('bgMusic');
-    const TEMPO_RATE = 1.0;
-    const PAGE_SECONDS = 10;
-
-    const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
-    function toHindiNum(num) {
-      return String(num).replace(/\d/g, d => hindiDigits[d]);
-    }
-
-    let currentPage = 1;
     const totalPages = 10;
-    let secondsLeft = PAGE_SECONDS;
-    let tickerInterval = null;
-    let isPaused = false;
-    let isMusicMuted = false;
+    const pages = Array.from({ length: totalPages }, (_, i) => `./page${i + 1}_prasunita_sambit.png`);
+    const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+    const toHindi = (num) => String(num).replace(/\d/g, d => hindiDigits[d]);
 
-    function createMarigoldPetals() {
-      const container = document.getElementById('petalsContainer');
-      container.innerHTML = '';
-      const colors = ['#f59e0b', '#fbbf24', '#ea580c', '#d97706'];
-      for (let i = 0; i < 22; i++) {
-        const petal = document.createElement('div');
-        petal.className = 'petal';
-        const size = 8 + Math.random() * 8;
-        petal.style.width = `${size}px`;
-        petal.style.height = `${size * 0.75}px`;
-        petal.style.left = `${Math.random() * 100}%`;
-        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
-        petal.style.animationDuration = `${7 + Math.random() * 8}s`;
-        petal.style.animationDelay = `${Math.random() * 6}s`;
-        container.appendChild(petal);
-      }
+    let currentIndex = 0;
+    let isPlaying = true;
+    let slideTimer = null;
+
+    const slideImage = document.getElementById('slideImage');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const openCardBtn = document.getElementById('openCardBtn');
+
+    // सभी 10 इमेज पहले से लोड करें
+    pages.forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+
+    // डॉट्स बनाएं
+    pages.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.addEventListener('click', () => {
+        showSlide(idx);
+        restartAutoPlay();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(index) {
+      currentIndex = (index + totalPages) % totalPages;
+      slideImage.style.opacity = '0.2';
+      setTimeout(() => {
+        slideImage.src = pages[currentIndex];
+        slideImage.style.opacity = '1';
+      }, 150);
+
+      pageIndicator.textContent = `पन्ना ${toHindi(currentIndex + 1)} / ${toHindi(totalPages)}`;
+      document.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentIndex);
+      });
     }
 
-    function startSlowMusic() {
-      if (isMusicMuted) return;
-      bgMusic.muted = false;
-      bgMusic.volume = 1.0;
-      bgMusic.playbackRate = TEMPO_RATE;
-
-      const p = bgMusic.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          bgMusic.playbackRate = TEMPO_RATE;
-        }).catch(() => {});
-      }
-    }
-
-    function toggleMusic() {
-      const btn = document.getElementById('muteBtn');
-      if (bgMusic.paused || bgMusic.muted) {
-        isMusicMuted = false;
-        startSlowMusic();
-        btn.innerHTML = '&#128266; संगीत';
-      } else {
-        isMusicMuted = true;
-        bgMusic.pause();
-        btn.innerHTML = '&#128263; म्यूट';
-      }
-    }
-
-    function updateFooterLabels() {
-      for (let i = 1; i <= totalPages; i++) {
-        const el = document.getElementById('count-' + i);
-        if (el) {
-          el.textContent = isPaused
-            ? `पन्ना ${toHindiNum(i)} / ${toHindiNum(totalPages)} • रुका हुआ है`
-            : `पन्ना ${toHindiNum(i)} / ${toHindiNum(totalPages)} • अगले पन्ने में ${toHindiNum(secondsLeft)} से.`;
+    function startAutoPlay() {
+      stopAutoPlay();
+      slideTimer = setInterval(() => {
+        if (isPlaying) {
+          showSlide(currentIndex + 1);
         }
-      }
+      }, 7500);
     }
 
-    function showPage(pageNum) {
-      currentPage = pageNum;
-      secondsLeft = PAGE_SECONDS;
-      for (let i = 1; i <= totalPages; i++) {
-        document.getElementById('page-' + i).classList.remove('active');
-        document.getElementById('dot-' + i).classList.remove('active');
-      }
-      document.getElementById('page-' + pageNum).classList.add('active');
-      document.getElementById('dot-' + pageNum).classList.add('active');
-      updateFooterLabels();
+    function stopAutoPlay() {
+      if (slideTimer) clearInterval(slideTimer);
     }
 
-    function startAutoPages() {
-      stopAutoPages();
-      if (isPaused) {
-        updateFooterLabels();
-        return;
-      }
-      secondsLeft = PAGE_SECONDS;
-      updateFooterLabels();
-
-      tickerInterval = setInterval(() => {
-        if (isPaused) return;
-        secondsLeft -= 1;
-        if (secondsLeft <= 0) {
-          const next = currentPage < totalPages ? currentPage + 1 : 1;
-          showPage(next);
-        } else {
-          updateFooterLabels();
-        }
-      }, 1000);
+    function restartAutoPlay() {
+      if (isPlaying) startAutoPlay();
     }
 
-    function stopAutoPages() {
-      if (tickerInterval) {
-        clearInterval(tickerInterval);
-        tickerInterval = null;
-      }
-    }
+    // लिफ़ाफ़ा खोलने पर संगीत व स्लाइडशो शुरू करें
+    openCardBtn.addEventListener('click', () => {
+      envelopeScreen.classList.add('hidden');
+      bgMusic.volume = 0.85;
+      bgMusic.play().catch(() => {});
+      isPlaying = true;
+      playPauseBtn.textContent = '⏸ रुकें';
+      startAutoPlay();
+    });
 
-    function toggleAutoPlay() {
-      const btn = document.getElementById('pauseBtn');
-      isPaused = !isPaused;
-      if (isPaused) {
-        stopAutoPages();
-        btn.innerHTML = '&#9654; चलाएँ';
-        updateFooterLabels();
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      showSlide(currentIndex - 1);
+      restartAutoPlay();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      showSlide(currentIndex + 1);
+      restartAutoPlay();
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? '⏸ रुकें' : '▶ चलाएं';
+      if (isPlaying) startAutoPlay();
+      else stopAutoPlay();
+    });
+
+    muteBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        muteBtn.textContent = '🔊 संगीत';
       } else {
-        btn.innerHTML = '&#10074;&#10074; रोकें';
-        startAutoPages();
+        bgMusic.muted = !bgMusic.muted;
+        muteBtn.textContent = bgMusic.muted ? '🔇 बंद' : '🔊 संगीत';
       }
-    }
+    });
 
-    function manualGoTo(pageNum) {
-      showPage(pageNum);
-      startAutoPages();
-      startSlowMusic();
-    }
-
-    function openCard() {
-      document.getElementById('envelopeCover').classList.add('hidden');
-      document.getElementById('cardBook').classList.add('active');
-      createMarigoldPetals();
-      showPage(1);
-      startAutoPages();
-      startSlowMusic();
-    }
-
-    function closeCard() {
-      stopAutoPages();
-      bgMusic.pause();
-      document.getElementById('cardBook').classList.remove('active');
-      document.getElementById('envelopeCover').classList.remove('hidden');
-    }
-
+    // मोबाइल स्वाइप सपोर्ट
     let touchStartX = 0;
-    const cardBook = document.getElementById('cardBook');
-    cardBook.addEventListener('touchstart', e => {
+    const stage = document.getElementById('slideStage');
+    stage.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
 
-    cardBook.addEventListener('touchend', e => {
-      const diffX = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diffX) > 45) {
-        if (diffX < 0 && currentPage < totalPages) {
-          manualGoTo(currentPage + 1);
-        } else if (diffX > 0 && currentPage > 1) {
-          manualGoTo(currentPage - 1);
-        }
+    stage.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        showSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        restartAutoPlay();
       }
     }, { passive: true });
 
-    const weddingDate = new Date("January 23, 2027 19:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = weddingDate - now;
-      if (diff <= 0) return;
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('days').textContent = toHindiNum(String(d).padStart(2, '0'));
-      document.getElementById('hours').textContent = toHindiNum(String(h).padStart(2, '0'));
-      document.getElementById('mins').textContent = toHindiNum(String(m).padStart(2, '0'));
-      document.getElementById('secs').textContent = toHindiNum(String(s).padStart(2, '0'));
+    // गेंदे के फूलों की पंखुड़ियाँ जनरेट करें
+    const petalsContainer = document.getElementById('petalsContainer');
+    const petalColors = ['#fbbf24', '#f59e0b', '#ea580c', '#fde047'];
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 10 + Math.random() * 10;
+      p.style.width = `${size}px`;
+      p.style.height = `${size * 0.7}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.backgroundColor = petalColors[i % petalColors.length];
+      p.style.animationDuration = `${6 + Math.random() * 6}s`;
+      p.style.animationDelay = `${Math.random() * 6}s`;
+      petalsContainer.appendChild(p);
     }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
   </script>
-
 </body>
 </html>
