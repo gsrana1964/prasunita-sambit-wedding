@@ -207,9 +207,16 @@
     .slide-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
+    }
+
+    /* पन्ना 2 के दाएं-बाएं काले बॉर्डर हटाकर बीच वाले कार्ड को पूरे फ्रेम में भरें */
+    .slide-img.zoom-page2 {
+      object-fit: contain;
+      transform: scale(2.85);
+      transform-origin: center center;
     }
 
     .nav-arrow {
@@ -354,6 +361,8 @@
       slideImage.style.opacity = '0.25';
       setTimeout(() => {
         slideImage.src = pages[currentIndex];
+        // दूसरे पन्ने (index === 1) पर zoom-page2 क्लास लगाएं
+        slideImage.classList.toggle('zoom-page2', currentIndex === 1);
         slideImage.style.opacity = '1';
       }, 150);
 
