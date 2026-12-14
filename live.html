@@ -22,6 +22,7 @@
       overflow-x: hidden;
     }
 
+    /* फूलों की वर्षा (क्लिक में कोई रुकावट नहीं डालेगी) */
     .petals-container {
       position: fixed;
       inset: 0;
@@ -35,6 +36,7 @@
       top: -50px;
       border-radius: 75% 15% 75% 15%;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
       animation: fallSway linear infinite;
     }
 
@@ -46,6 +48,7 @@
       100% { transform: translateY(108vh) translateX(-25px) rotate(540deg); opacity: 0; }
     }
 
+    /* लिफ़ाफ़ा स्क्रीन */
     .envelope-screen {
       position: fixed;
       inset: 0;
@@ -54,16 +57,17 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      z-index: 50;
+      z-index: 100;
       padding: 20px;
       text-align: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
     .envelope-screen.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      display: none;
     }
 
     .env-card {
@@ -74,6 +78,8 @@
       padding: 32px 22px;
       background: linear-gradient(165deg, rgba(122, 28, 10, 0.96), rgba(56, 12, 4, 0.98));
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.25);
+      position: relative;
+      z-index: 110;
     }
 
     .env-shree { font-family: 'Tiro Devanagari Hindi', serif; font-size: 18px; color: #ffd97d; margin-bottom: 10px; }
@@ -82,8 +88,8 @@
     .env-date { font-size: 15px; color: #f5deb3; margin-bottom: 26px; }
 
     .seal-btn {
-      width: 120px;
-      height: 120px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       border: 4px solid #fff3b0;
       background: radial-gradient(circle at 30% 30%, #fbbf24, #b45309);
@@ -92,6 +98,9 @@
       font-size: 20px;
       line-height: 1.25;
       cursor: pointer;
+      position: relative;
+      z-index: 120;
+      -webkit-tap-highlight-color: transparent;
       box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
       animation: pulseSeal 1.5s infinite ease-in-out;
       display: inline-flex;
@@ -107,6 +116,7 @@
 
     .env-hint { margin-top: 18px; font-size: 14px; color: #fde68a; }
 
+    /* मुख्य स्लाइड शो व्यूअर */
     .viewer-wrap {
       width: 100%;
       max-width: 440px;
@@ -157,9 +167,21 @@
     .slide-img {
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: contain;
       display: block;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Page 1 और Page 2 के काले बॉर्डर हटाकर पूरे फ्रेम में दिखाएं */
+    .slide-img.fit-page1 {
+      object-fit: cover;
+      transform: scale(1.06);
+    }
+
+    .slide-img.fit-page2 {
+      object-fit: contain;
+      transform: scale(2.85);
+      transform-origin: center center;
     }
 
     .nav-arrow {
@@ -216,13 +238,13 @@
 
   <div class="petals-container" id="petalsContainer"></div>
 
-  <div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-screen" id="envelopeScreen" onclick="openInvitation()">
     <div class="env-card">
       <div class="env-shree">॥ श्री गणेशाय नमः ॥</div>
       <div class="env-title">शुभ विवाह निमंत्रण</div>
       <div class="env-couple">प्रसूनिता (पूर्वा) संग संबित</div>
       <div class="env-date">शनिवार, २३ जनवरी २०२७ • रामनगर (उत्तराखण्ड)</div>
-      <button class="seal-btn" id="openCardBtn" type="button">
+      <button class="seal-btn" id="openCardBtn" type="button" onclick="openInvitation()">
         <span>निमंत्रण</span>
         <span>खोलें 🪷</span>
       </button>
@@ -240,7 +262,7 @@
     </div>
 
     <div class="slide-stage" id="slideStage">
-      <img id="slideImage" class="slide-img" src="page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
+      <img id="slideImage" class="slide-img fit-page1" src="page1_prasunita_sambit.png" alt="विवाह निमंत्रण पत्र" />
       <button class="nav-arrow nav-prev" id="prevBtn" type="button" aria-label="पिछला पन्ना">❮</button>
       <button class="nav-arrow nav-next" id="nextBtn" type="button" aria-label="अगला पन्ना">❯</button>
     </div>
@@ -258,8 +280,7 @@
 
   <script>
     const totalPages = 10;
-    const rawPages = Array.from({ length: totalPages }, (_, i) => `page${i + 1}_prasunita_sambit.png`);
-    const croppedPages = [...rawPages];
+    const pages = Array.from({ length: totalPages }, (_, i) => `page${i + 1}_prasunita_sambit.png`);
     const hindiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
     const toHindi = (num) => String(num).replace(/\d/g, d => hindiDigits[d]);
 
@@ -274,59 +295,13 @@
     const muteBtn = document.getElementById('muteBtn');
     const bgMusic = document.getElementById('bgMusic');
     const envelopeScreen = document.getElementById('envelopeScreen');
-    const openCardBtn = document.getElementById('openCardBtn');
 
-    function autoCropDarkBorders(imgEl) {
-      const w = imgEl.naturalWidth;
-      const h = imgEl.naturalHeight;
-      if (!w || !h) return imgEl.src;
-
-      const c = document.createElement('canvas');
-      c.width = w;
-      c.height = h;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(imgEl, 0, 0);
-
-      const data = ctx.getImageData(0, 0, w, h).data;
-      let minX = w, minY = h, maxX = 0, maxY = 0;
-
-      for (let y = 0; y < h; y += 2) {
-        for (let x = 0; x < w; x += 2) {
-          const i = (y * w + x) * 4;
-          if (data[i] > 45 || data[i + 1] > 45 || data[i + 2] > 45) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-
-      if (maxX <= minX || maxY <= minY) return imgEl.src;
-
-      const cw = maxX - minX + 1;
-      const ch = maxY - minY + 1;
-      const out = document.createElement('canvas');
-      out.width = cw;
-      out.height = ch;
-      out.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
-      return out.toDataURL('image/jpeg', 0.94);
-    }
-
-    rawPages.forEach((src, idx) => {
+    pages.forEach(src => {
       const img = new Image();
-      img.onload = () => {
-        try {
-          croppedPages[idx] = autoCropDarkBorders(img);
-          if (idx === currentIndex) {
-            slideImage.src = croppedPages[idx];
-          }
-        } catch (e) {}
-      };
       img.src = src;
     });
 
-    rawPages.forEach((_, idx) => {
+    pages.forEach((_, idx) => {
       const dot = document.createElement('div');
       dot.className = 'dot' + (idx === 0 ? ' active' : '');
       dot.addEventListener('click', () => {
@@ -340,7 +315,10 @@
       currentIndex = (index + totalPages) % totalPages;
       slideImage.style.opacity = '0.25';
       setTimeout(() => {
-        slideImage.src = croppedPages[currentIndex];
+        slideImage.src = pages[currentIndex];
+        slideImage.classList.remove('fit-page1', 'fit-page2');
+        if (currentIndex === 0) slideImage.classList.add('fit-page1');
+        if (currentIndex === 1) slideImage.classList.add('fit-page2');
         slideImage.style.opacity = '1';
       }, 150);
 
@@ -365,14 +343,14 @@
       if (isPlaying) startAutoPlay();
     }
 
-    openCardBtn.addEventListener('click', () => {
+    function openInvitation() {
       envelopeScreen.classList.add('hidden');
       bgMusic.volume = 0.85;
       bgMusic.play().catch(() => {});
       isPlaying = true;
       playPauseBtn.textContent = '⏸ रुकें';
       startAutoPlay();
-    });
+    }
 
     document.getElementById('prevBtn').addEventListener('click', () => {
       showSlide(currentIndex - 1);
@@ -380,4 +358,60 @@
     });
 
     document.getElementById('nextBtn').addEventListener('click', () => {
-      showSlide(
+      showSlide(currentIndex + 1);
+      restartAutoPlay();
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? '⏸ रुकें' : '▶ चलाएं';
+      if (isPlaying) startAutoPlay();
+      else stopAutoPlay();
+    });
+
+    muteBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        muteBtn.textContent = '🔊 संगीत';
+      } else {
+        bgMusic.muted = !bgMusic.muted;
+        muteBtn.textContent = bgMusic.muted ? '🔇 बंद' : '🔊 संगीत';
+      }
+    });
+
+    let touchStartX = 0;
+    const stage = document.getElementById('slideStage');
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        showSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        restartAutoPlay();
+      }
+    }, { passive: true });
+
+    const petalsContainer = document.getElementById('petalsContainer');
+    const petalGradients = [
+      'linear-gradient(135deg, #fde047, #f59e0b)',
+      'linear-gradient(135deg, #fb923c, #ea580c)',
+      'linear-gradient(135deg, #facc15, #d97706)',
+      'linear-gradient(135deg, #f43f5e, #be123c)'
+    ];
+    for (let i = 0; i < 65; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 18 + Math.random() * 10;
+      p.style.width = `${size}px`;
+      p.style.height = `${size * 0.65}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.background = petalGradients[i % petalGradients.length];
+      p.style.animationDuration = `${4.5 + Math.random() * 4.5}s`;
+      p.style.animationDelay = `${Math.random() * 4}s`;
+      petalsContainer.appendChild(p);
+    }
+  </script>
+</body>
+</html>
