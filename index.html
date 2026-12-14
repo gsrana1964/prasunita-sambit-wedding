@@ -215,13 +215,16 @@
       border: 3px solid #d4af37;
       border-radius: 20px;
       overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .frame-stage img {
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: contain;
       display: block;
       transition: opacity 0.3s ease;
     }
@@ -406,18 +409,19 @@
     const rawPages = Array.from({ length: totalPages }, (_, i) => `./page${i + 1}_prasunita_sambit.png`);
     const finalPages = [...rawPages];
 
-    // पन्ना 2 में कार्ड ठीक बाएँ आधे हिस्से में है, इसलिए सीधे बाएँ आधे हिस्से को काटकर पूरे फ्रेम में भरें
+    // पन्ना 2 में कार्ड ठीक बीच (center) में है और बाएँ-दाएँ दोनों तरफ़ काला भाग है — बीच वाले भाग को सटीक काटें
     function trimBlackBars(imgEl, idx) {
       const w = imgEl.naturalWidth;
       const h = imgEl.naturalHeight;
       if (!w || !h) return imgEl.src;
 
       if (idx === 1) {
-        const cropW = Math.floor(w * 0.50);
+        const startX = Math.floor(w * 0.28);
+        const cropW = Math.floor(w * 0.44);
         const out = document.createElement('canvas');
         out.width = cropW;
         out.height = h;
-        out.getContext('2d').drawImage(imgEl, 0, 0, cropW, h, 0, 0, cropW, h);
+        out.getContext('2d').drawImage(imgEl, startX, 0, cropW, h, 0, 0, cropW, h);
         return out.toDataURL('image/jpeg', 0.95);
       }
 
