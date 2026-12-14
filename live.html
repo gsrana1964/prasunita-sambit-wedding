@@ -134,9 +134,7 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 700;
-      transition: transform 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
     .btn-map {
       background: linear-gradient(135deg, #8b1e0b, #b52b10);
       color: #fff8e7;
@@ -148,10 +146,17 @@
       border: 2px solid #b8860b;
     }
     .full-link {
-      font-size: 13px;
-      color: #7a1c0a;
-      text-decoration: underline;
-      font-weight: 600;
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2.5px solid #7a1c0a;
+      background-color: #fbbf24;
+      color: #4a1204;
+      transition: all 0.35s ease;
     }
   </style>
 </head>
@@ -192,7 +197,7 @@
         </div>
       </div>
 
-      <a class="full-link" href="./index.html">पूरा संगीतमय निमंत्रण पत्र देखें →</a>
+      <a class="full-link" id="inviteBlinkBtn" href="./index.html">✨ पूरा संगीतमय निमंत्रण पत्र देखें →</a>
     </div>
   </div>
 
@@ -215,6 +220,24 @@
 
     updateClock();
     setInterval(updateClock, 1000);
+
+    // हर 0.7 सेकंड में बटन का रंग बदलकर ब्लिंक कराएं
+    const blinkBtn = document.getElementById('inviteBlinkBtn');
+    let isGold = true;
+    setInterval(() => {
+      if (isGold) {
+        blinkBtn.style.backgroundColor = '#8b1e0b';
+        blinkBtn.style.color = '#fff3b0';
+        blinkBtn.style.transform = 'scale(1.03)';
+        blinkBtn.style.boxShadow = '0 0 20px rgba(245, 158, 11, 0.95)';
+      } else {
+        blinkBtn.style.backgroundColor = '#fbbf24';
+        blinkBtn.style.color = '#4a1204';
+        blinkBtn.style.transform = 'scale(1)';
+        blinkBtn.style.boxShadow = '0 4px 12px rgba(180, 83, 9, 0.4)';
+      }
+      isGold = !isGold;
+    }, 700);
   </script>
 </body>
-</html> 
+</html>
