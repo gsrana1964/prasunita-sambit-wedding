@@ -142,7 +142,7 @@
       transition: all 0.35s ease;
     }
 
-    /* फुल-फ्रेम 10-पन्ना संगीतमय व्यूअर (सटीक 9:16 फ्रेम—कोई खाली पट्टी नहीं दिखेगी) */
+    /* फुल-फ्रेम 10-पन्ना संगीतमय व्यूअर (सटीक 9:16 फ्रेम) */
     .card-modal {
       position: fixed;
       inset: 0;
@@ -205,7 +205,6 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
     }
 
-    /* सटीक 9:16 फ्रेम — इमेज के अनुपात के बराबर, इसलिए दाएं-बाएं खाली जगह नहीं बचेगी */
     .frame-stage {
       position: relative;
       height: 67vh;
@@ -407,50 +406,53 @@
     const rawPages = Array.from({ length: totalPages }, (_, i) => `./page${i + 1}_prasunita_sambit.png`);
     const finalPages = [...rawPages];
 
-    // इमेज के चारों तरफ के गहरे काले बॉर्डर हटाकर असली कार्ड को पूरे 9:16 फ्रेम में भरें
-    function trimBlackBars(imgEl) {
+    // पन्ना 2 के दाएँ वाले काले हिस्से को सटीक क्रॉप करें और बाकी पन्नों को पूरा रखें
+    function trimBlackBars(imgEl, idx) {
       const w = imgEl.naturalWidth;
       const h = imgEl.naturalHeight;
       if (!w || !h) return imgEl.src;
 
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(imgEl, 0, 0);
+      if (idx === 1) {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0);
 
-      const data = ctx.getImageData(0, 0, w, h).data;
-      let minX = w, minY = h, maxX = 0, maxY = 0;
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = 0, maxY = 0;
 
-      for (let y = 0; y < h; y += 2) {
-        for (let x = 0; x < w; x += 2) {
-          const i = (y * w + x) * 4;
-          if (data[i] > 42 || data[i + 1] > 42 || data[i + 2] > 42) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
+        for (let y = 0; y < h; y += 2) {
+          for (let x = 0; x < w; x += 2) {
+            const i = (y * w + x) * 4;
+            if (data[i] > 85 && data[i + 1] > 75 && data[i + 2] > 65) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
           }
+        }
+
+        if (maxX > minX && maxY > minY) {
+          const cw = maxX - minX + 1;
+          const ch = maxY - minY + 1;
+          const out = document.createElement('canvas');
+          out.width = cw;
+          out.height = ch;
+          out.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+          return out.toDataURL('image/jpeg', 0.95);
         }
       }
 
-      if (minX <= 10 && maxX >= w - 10 && minY <= 10 && maxY >= h - 10) return imgEl.src;
-      if (maxX <= minX || maxY <= minY) return imgEl.src;
-
-      const cw = maxX - minX + 1;
-      const ch = maxY - minY + 1;
-      const out = document.createElement('canvas');
-      out.width = cw;
-      out.height = ch;
-      out.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
-      return out.toDataURL('image/jpeg', 0.94);
+      return imgEl.src;
     }
 
     rawPages.forEach((src, idx) => {
       const img = new Image();
       img.onload = () => {
         try {
-          finalPages[idx] = trimBlackBars(img);
+          finalPages[idx] = trimBlackBars(img, idx);
           if (idx === currentIndex) {
             slideImage.src = finalPages[idx];
           }
